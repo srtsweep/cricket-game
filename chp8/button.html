@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Number Button</title>
+  <style>
+    .even-number
+    {
+      background-color: red;
+    }
+    .odd-number
+    {
+      background-color: blue;
+    }
+  </style>
+</head>
+<body>
+  <h1>Button Game</h1>
+
+
+  <button class="number-button" onclick="
+    let oldNumber = localStorage.getItem('Number');
+    incrementNumber(oldNumber);
+    "></button>
+
+
+    <button onclick="
+      localStorage.clear();
+      let createoldNumber = localStorage.getItem('Number');
+      incrementNumber(createoldNumber);
+    ">Reset</button>
+
+  <script>
+    //let ourNumber = 0;
+    function incrementNumber(ourNumber)
+    {
+      if (ourNumber === undefined)
+      {
+        ourNumber = 0;
+      }
+      else
+      {
+      ourNumber++;
+      }
+      localStorage.setItem('Number' , ourNumber);
+      document.querySelector(".number-button").innerText = ourNumber;
+      if(ourNumber == 0)
+      {
+        document.querySelector(".number-button").classList.add('even-number'); // red
+      }
+      else if((ourNumber % 2) == 0)
+      {
+        document.querySelector(".number-button").classList.remove('odd-number'); // blue
+        document.querySelector(".number-button").classList.add('even-number'); // red
+      }
+      else
+      {
+        document.querySelector(".number-button").classList.remove('even-number'); // red
+        document.querySelector(".number-button").classList.add('odd-number'); // blue
+      }
+    }
+
+    //document.querySelector(".number-button").innerText = ourNumber;
+  </script>
+</body>
+</html>

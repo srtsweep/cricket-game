@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Date</title>
+  <style>
+    #my-button
+    {
+      height: 50px;
+      width: 50px;
+      font-size: 25px;
+      border: 1px solid black;
+      border-radius: 100px;
+    }
+    .js-odd
+    {
+      background-color: orange;
+    }
+    .js-even
+    {
+      background-color: green;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>The Button</h1>
+  <!-- <button class="number-button" onclick="
+  "></button> -->
+  <h3 id="greet"></h3>
+  <button id="my-button" onclick="buttonPressed();"></button>
+  <script>
+
+    let noOfTimesClicked = localStorage.getItem('noOfTimesClicked') || 0;
+
+    function buttonPressed()
+    {
+      noOfTimesClicked++;
+      localStorage.setItem('noOfTimesClicked' , noOfTimesClicked);
+      updateButton();
+    }
+
+    function updateButton()
+    {
+      let theButton = document.querySelector('#my-button');
+      if(noOfTimesClicked % 2 === 0){
+        theButton.classList.remove('js-odd');
+        theButton.classList.add('js-even');
+      }
+      else
+      {
+        theButton.classList.remove('js-even');
+        theButton.classList.add('js-odd');
+      }
+     
+      theButton.innerText = noOfTimesClicked;
+    }
+
+    updateButton();
+
+
+
+    function doGreeting(personName = 'alexa')
+    {
+      let date = new Date();
+      let hours = date.getHours(); 
+      let heading = document.querySelector('#greet');
+      if(hours > 5 && hours < 12)
+      {
+        heading.innerText = `Good Morning ${personName}`;
+      }
+      else if(hours > 12 && hours < 18)
+      {
+        heading.innerText = `Good Afternoon ${personName}`;
+      }
+      else
+      {
+        heading.innerText = `Good Night ${personName}`;
+      }
+    }
+
+
+    doGreeting('kashish');
+
+    // personName('kashish');
+    // let name = `Mayank`;
+    // let tareekh = new Date();
+    // console.log(tareekh);
+    // let currentHour = tareekh.getHours();
+    // console.log(currentHour);
+    // if(currentHour <= 12)
+    // {
+    //   console.log(`Good Morning ${name}`);
+    // }
+    // else if(currentHour <= 18)
+    // {
+    //   console.log(`Good Afternoon ${name}`);
+    // }
+    // else
+    // {
+    //   console.log(`Good Night ${name}`);
+    // }
+    
+  </script>
+</body>
+</html>
